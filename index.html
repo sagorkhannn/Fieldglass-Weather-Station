@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldglass — Weather Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1"/>
+      <line x1="20" y1="3" x2="20" y2="8" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="20" y1="32" x2="20" y2="37" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="3" y1="20" x2="8" y2="20" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="32" y1="20" x2="37" y2="20" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </svg>
+    <div>
+      <p class="brand-name">Fieldglass</p>
+      <p class="brand-sub">Weather Station</p>
+    </div>
+  </div>
+  <button class="unit-toggle" id="unitToggle" aria-label="Toggle temperature units">
+    <span class="unit-c active" data-unit="celsius">°C</span>
+    <span class="unit-sep">/</span>
+    <span class="unit-f" data-unit="fahrenheit">°F</span>
+  </button>
+</header>
+
+<main class="wrap">
+
+  <section class="search-panel">
+    <label class="field-label" for="citySearch">Station lookup</label>
+    <div class="search-row">
+      <input type="text" id="citySearch" placeholder="Enter a city — Dhaka, Tokyo, Lisbon…" autocomplete="off">
+      <button id="searchBtn" class="btn-primary" aria-label="Search">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><line x1="14" y1="14" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button id="geoBtn" class="btn-ghost" title="Use my location" aria-label="Use my location">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="4.2" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <div id="suggestions" class="suggestions hidden"></div>
+    <div id="recentRow" class="recent-row"></div>
+  </section>
+
+  <div id="statusPanel" class="status-panel hidden"></div>
+
+  <section id="report" class="report hidden">
+
+    <div class="hero">
+      <svg class="hero-contours" viewBox="0 0 600 240" preserveAspectRatio="none">
+        <path d="M-20,120 C 100,60 200,180 320,110 S 520,40 620,90" />
+        <path d="M-20,160 C 120,110 220,210 340,150 S 540,80 620,130" />
+        <path d="M-20,80 C 90,20 210,140 330,70 S 500,10 620,50" />
+      </svg>
+      <div class="hero-top">
+        <div>
+          <p class="place-name" id="placeName">—</p>
+          <p class="place-meta" id="placeMeta">—</p>
+        </div>
+        <p class="updated" id="updatedAt"></p>
+      </div>
+      <div class="hero-mid">
+        <div class="temp-block">
+          <span class="temp-num" id="currentTemp">—</span>
+          <span class="temp-unit" id="currentUnit">°C</span>
+        </div>
+        <div class="condition-block">
+          <div class="condition-icon" id="conditionIcon"></div>
+          <p class="condition-text" id="conditionText">—</p>
+          <p class="feels-like">Feels like <span id="feelsLike">—</span></p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-label">Humidity</span>
+          <span class="stat-val" id="statHumidity">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Wind</span>
+          <span class="stat-val" id="statWind">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Pressure</span>
+          <span class="stat-val" id="statPressure">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">UV Index</span>
+          <span class="stat-val" id="statUv">—</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="hourly-section">
+      <h2 class="section-title"><span class="ttl-eyebrow">Strip chart</span>Next 24 hours</h2>
+      <div class="chart-wrap">
+        <svg id="hourlyChart" viewBox="0 0 960 180" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="hourly-scroll" id="hourlyScroll"></div>
+    </section>
+
+    <section class="daily-section">
+      <h2 class="section-title"><span class="ttl-eyebrow">Forecast log</span>7-day outlook</h2>
+      <div class="daily-list" id="dailyList"></div>
+    </section>
+
+    <p class="attribution">Data via Open‑Meteo — updates automatically, no key required.</p>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
